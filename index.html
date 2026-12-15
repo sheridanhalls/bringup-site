@@ -26,6 +26,7 @@
 <a href="#roles" id="navroles">Live roles</a>
 <a href="#contact">Contact</a>
 </nav>
+<a class="hphone" data-phone data-call hidden></a>
 </div>
 </header>
 
@@ -151,7 +152,7 @@ document.querySelectorAll('[data-year]').forEach(e => e.textContent = '© ' + ne
 document.querySelectorAll('[data-mail]').forEach(a => a.href = `mailto:${S.email}?subject=${encodeURIComponent(a.dataset.mail)}`);
 if (S.phone) {
  document.querySelectorAll('[data-phone]').forEach(e => { e.textContent = S.phone; e.hidden = false; });
- document.querySelectorAll('[data-call]').forEach(a => { a.href = 'tel:' + S.phone.replace(/[^\d+]/g, ''); a.hidden = false; });
+ document.querySelectorAll('[data-call]').forEach(a => { a.href = 'tel:' + S.phone.replace(/[^\d+]/g, '').replace(/^0/, '+44'); a.hidden = false; });
 }
 
 const box = document.getElementById('trace');
