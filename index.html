@@ -120,7 +120,7 @@
 <footer class="band">
 <div class="wrap">
 <span>Bring Up Recruitment is a trading name of Sheridan Halls · <span data-location></span></span>
-<span><a href="privacy.html">Privacy notice</a> · <span data-year></span></span>
+<span><a data-linkedin hidden target="_blank" rel="noopener">LinkedIn</a><span data-linkedin-sep hidden> · </span><a href="privacy.html">Privacy notice</a> · <span data-year></span></span>
 </div>
 </footer>
 
@@ -147,6 +147,7 @@ if (!J.length) {
 }
 
 document.querySelectorAll('[data-email]').forEach(e => e.textContent = S.email || '');
+if (S.linkedin) { document.querySelectorAll('[data-linkedin]').forEach(a => { a.href = S.linkedin; a.hidden = false; }); document.querySelectorAll('[data-linkedin-sep]').forEach(e => e.hidden = false); }
 document.querySelectorAll('[data-location]').forEach(e => e.textContent = S.location || '');
 document.querySelectorAll('[data-year]').forEach(e => e.textContent = '© ' + new Date().getFullYear());
 document.querySelectorAll('[data-mail]').forEach(a => a.href = `mailto:${S.email}?subject=${encodeURIComponent(a.dataset.mail)}`);

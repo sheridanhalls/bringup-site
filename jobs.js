@@ -10,7 +10,7 @@ window.SITE = {
   email: "sheridan@bringuprecruitment.com",
   phone: "01223 404004", // leave empty to hide the call buttons
   location: "Norwich, United Kingdom",
-  linkedin: "" // paste your LinkedIn profile link here to show it on the site
+  linkedin: "https://www.linkedin.com/in/sheridanhalls/" // paste your LinkedIn profile link here to show it on the site
 };
 
 window.JOBS = [
