@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bring Up Recruitment</title>
+<meta name="claude:search" content="Website for Bring Up Recruitment, a specialist recruiter for embedded software and electronics engineers. A navy one-page site with a gold oscilloscope-style rising edge under the headline, sections on disciplines, how the process works, the founder, live roles and contact. Like a boutique recruitment agency homepage.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Specialist recruitment for embedded software and electronics engineers, for technology companies across the UK and US.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a href="#top" aria-label="Bring Up Recruitment, home"><img src="logo.svg" alt="Bring Up Recruitment"></a>
+<nav aria-label="Main">
+<a href="#disciplines">Disciplines</a>
+<a href="#offering">My offering</a>
+<a href="#about">About</a>
+<a href="#roles" id="navroles">Live roles</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section class="band hero">
+<div class="wrap">
+<h1>Recruitment for engineers who build hardware and bring it to life</h1>
+<p class="lead">I'm Sheridan Halls. I help technology companies hire embedded software and electronics engineers, from firmware to systems software, and RF to board-level hardware.</p>
+<div class="btns">
+<a class="btn solid" href="#roles" id="herobtn">See live roles</a>
+<a class="btn solid" href="#contact">Hiring? Get in touch</a>
+</div>
+<div class="fig" id="trace" role="img" aria-label="A gold signal trace stepping up from your brief to the hire, with a small overshoot as it settles. Your step response: engineers matched to spec, no noise."></div>
+</div>
+</section>
+
+<div class="stepdiv" data-at=".38" data-top="a" data-bot="b" aria-hidden="true"></div>
+<section class="band deep" id="disciplines">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="statement">Staying niche keeps me close to the people you need, and means I understand what good looks like, technically and motivationally.</h2>
+</div>
+<ul class="disc" id="disc"></ul>
+</div>
+</section>
+
+<div class="stepdiv" data-at=".62" data-top="b" data-bot="a" aria-hidden="true"></div>
+<section class="band" id="offering">
+<div class="wrap">
+<div class="sec-head">
+<h2>My offering</h2>
+</div>
+<div class="grid">
+<div class="card"><h3>Contingency</h3><p>Pay on success.</p></div>
+<div class="card"><h3>Retained</h3><p>A high-priority, exclusive search with talent map data and guarantees.</p></div>
+<div class="card"><h3>Subscription (RaaS)</h3><p>Ongoing support for growing teams, from multiple hires to setting up your own recruitment process.</p></div>
+</div>
+</div>
+</section>
+
+<div class="stepdiv" data-at=".38" data-top="a" data-bot="b" aria-hidden="true"></div>
+<section class="band deep" id="about">
+<div class="wrap">
+<div class="sec-head">
+<h2>About me</h2>
+</div>
+<div class="about">
+<div class="text">
+<p>A background in science and maths, and a fascination with technically difficult ideas, mean that after a decade in the industry I've learnt to hold real technical conversations, and filter on what an engineer can actually do, not just keywords.</p>
+<p>I've built my career placing engineers who make hardware ideas a reality, and set up Bring Up to do that work the right way: <strong class="hl">sharper focus, higher client satisfaction.</strong></p>
+</div>
+<img src="photo.jpg" alt="Sheridan Halls speaking at the nor(DEV):con technology conference" width="270" height="270">
+</div>
+</div>
+</section>
+
+<div class="stepdiv" data-at=".62" data-top="b" data-bot="a" aria-hidden="true"></div>
+<section class="band" id="roles">
+<div class="wrap">
+<div class="sec-head">
+<h2 id="roleshead">Live roles</h2>
+<p class="lead">Specialising works for candidates too. I know your market and what's about to go live, so even if you don't see anything specific, get in touch.</p>
+</div>
+<div class="roles" id="rolelist"></div>
+</div>
+</section>
+
+<section class="band gold" id="contact">
+<div class="wrap">
+<div class="sec-head">
+<h2>Let's talk</h2>
+<span class="addr" data-email></span>
+<span class="addr" data-phone hidden></span>
+</div>
+<div class="contact">
+<div class="card">
+<h3>Hiring engineers</h3>
+<p>A team to build? Advice on the market or your hiring process?</p>
+<div class="btns"><a class="btn solid" data-mail="Hiring enquiry">Email me</a><a class="btn solid" data-call hidden>Call me</a></div>
+</div>
+<div class="card">
+<h3>Looking for your next role</h3>
+<p>Send your CV (it never goes to a company without your approval).</p>
+<div class="btns"><a class="btn solid" data-mail="My CV">Send your CV</a><a class="btn solid" data-call hidden>Call me</a></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<span>Bring Up Recruitment is a trading name of Sheridan Halls · <span data-location></span></span>
+<span><a href="privacy.html">Privacy notice</a> · <span data-year></span></span>
+</div>
+</footer>
+
+<script src="jobs.js"></script>
+<script>
+{
+const S = window.SITE || {}, J = (window.JOBS || []).filter(j => j.live);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const disc = ['Embedded and systems software', 'Electronics and digital design', 'RF and microwave', 'Technical and strategic leadership'];
+document.getElementById('disc').innerHTML = disc.map(d => `<li>${d}</li>`).join('');
+
+
+const list = document.getElementById('rolelist');
+list.innerHTML = J.length ? J.map(j => `<a class="role" href="job.html?id=${encodeURIComponent(j.id)}">
+ <div><h3>${esc(j.title)}${j.example ? '<span class="tag">Example</span>' : ''}</h3>
+ <div class="meta">${esc(j.location)} · ${esc(j.type)} · ${esc(j.salary)}</div></div>
+ <span class="go">View role →</span></a>`).join('')
+ : `<div class="empty">My first roles are coming soon. Send your CV now and I'll be in touch when something fits, or get in touch to hear what's coming up.</div>`;
+if (!J.length) {
+ document.getElementById('roleshead').textContent = 'Roles coming soon';
+ document.getElementById('navroles').textContent = 'Roles';
+ const hb = document.getElementById('herobtn'); hb.textContent = 'Send your CV'; hb.href = '#contact';
+}
+
+document.querySelectorAll('[data-email]').forEach(e => e.textContent = S.email || '');
+document.querySelectorAll('[data-location]').forEach(e => e.textContent = S.location || '');
+document.querySelectorAll('[data-year]').forEach(e => e.textContent = '© ' + new Date().getFullYear());
+document.querySelectorAll('[data-mail]').forEach(a => a.href = `mailto:${S.email}?subject=${encodeURIComponent(a.dataset.mail)}`);
+if (S.phone) {
+ document.querySelectorAll('[data-phone]').forEach(e => { e.textContent = S.phone; e.hidden = false; });
+ document.querySelectorAll('[data-call]').forEach(a => { a.href = 'tel:' + S.phone.replace(/[^\d+]/g, ''); a.hidden = false; });
+}
+
+const box = document.getElementById('trace');
+const draw = () => {
+ const W = box.clientWidth, H = box.clientHeight, narrow = W < 560;
+ const yl = H * .8, yh = H * .24, xr = W * (narrow ? .3 : .38);
+ const wave = `V${yh + 4} C${xr},${yh - 14} ${xr + 14},${yh - 15} ${xr + 24},${yh - 8} C${xr + 31},${yh - 2.5} ${xr + 38},${yh} ${xr + 56},${yh}`;
+ const lab = (x, y, t, a, c) => `<text x="${x}" y="${y}" text-anchor="${a || 'start'}" font-family="JetBrains Mono, monospace" font-size="13" fill="${c || '#B9C3D4'}">${t}</text>`;
+ box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+  <line x1="0" y1="${yh}" x2="${xr - 10}" y2="${yh}" stroke="#F5F7FA" stroke-opacity=".28" stroke-dasharray="4 6"/>
+  <path d="M0 ${yl} H${xr} ${wave} L${W} ${yh}" fill="none" stroke="#F2C94C" stroke-width="4" stroke-linejoin="miter"/>
+  ${lab(0, yl + 26, 'your brief')}
+  ${lab(xr + 16, (yl + yh) / 2 - 4, 'your step response', 'start', '#F2C94C')}
+  ${lab(xr + 16, (yl + yh) / 2 + 16, 'engineers matched to spec')}
+  ${lab(xr + 16, (yl + yh) / 2 + 36, 'no noise')}
+  ${lab(W, yh - 16, 'your problem solved', 'end')}
+ </svg>`;
+};
+const ro = new ResizeObserver(draw); ro.observe(box);
+const drawDiv = el => {
+ const W = el.clientWidth, H = el.clientHeight, yl = H - 5, yh = 7, xr = Math.round(W * (+el.dataset.at || .38));
+ const trace = `M0 ${yl} H${xr} V${yh + 2} C${xr} ${yh - 5} ${xr + 7} ${yh - 5.5} ${xr + 11} ${yh - 2.5} C${xr + 14.5} ${yh} ${xr + 18} ${yh} ${xr + 27} ${yh} L${W} ${yh}`;
+ const cls = { a: 'bgA', b: 'bgB', g: 'bgG' };
+ const bot = el.dataset.bot || 'b';
+ el.innerHTML = `<div class="fill ${cls[el.dataset.top || 'a']}" style="clip-path:path('${trace} V0 H0 Z')"></div>`
+  + `<div class="fill ${cls[bot]}" style="clip-path:path('${trace} V${H} H0 Z')"></div>`
+  + (bot === 'g' ? '' : `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${trace}" fill="none" stroke="#F2C94C" stroke-width="2" stroke-linejoin="miter"/></svg>`);
+};
+const dro = new ResizeObserver(es => es.forEach(e => drawDiv(e.target)));
+document.querySelectorAll('.stepdiv').forEach(d => dro.observe(d));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Role · Bring Up Recruitment</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a href="index.html" aria-label="Bring Up Recruitment, home"><img src="logo.svg" alt="Bring Up Recruitment"></a>
+<nav aria-label="Main">
+<a href="index.html#roles">Live roles</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main class="band">
+<article class="doc" id="job"></article>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<span>Bring Up Recruitment is a trading name of Sheridan Halls · <span data-location></span></span>
+<span><a href="privacy.html">Privacy notice</a> · <span data-year></span></span>
+</div>
+</footer>
+
+<script src="jobs.js"></script>
+<script>
+{
+const S = window.SITE || {};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id = new URLSearchParams(location.search).get('id');
+const j = (window.JOBS || []).find(x => x.id === id && x.live);
+const el = document.getElementById('job');
+const ul = (h, a) => a && a.length ? `<h2>${h}</h2><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+
+if (!j) {
+ el.innerHTML = `<a class="back" href="index.html#roles">← All live roles</a>
+ <h1>This role isn't open any more</h1>
+ <p class="lead">It may have been filled. Have a look at the current roles, or get in touch and tell me what you're looking for.</p>
+ <div class="btns"><a class="btn solid" href="index.html#roles">See live roles</a></div>`;
+} else {
+ document.title = `${j.title} · Bring Up Recruitment`;
+ const subject = encodeURIComponent(`Application: ${j.title} (${j.ref})`);
+ el.innerHTML = `<a class="back" href="index.html#roles">← All live roles</a>
+ <div class="jobhead">
+  <span class="mono">${esc(j.discipline)} · Ref ${esc(j.ref)}${j.example ? ' · Example role' : ''}</span>
+  <h1>${esc(j.title)}</h1>
+  <div class="chips"><span class="chip">${esc(j.location)}</span><span class="chip">${esc(j.type)}</span><span class="chip">${esc(j.salary)}</span></div>
+  <p class="lead">${esc(j.summary)}</p>
+ </div>
+ ${(j.about || []).length ? `<h2>The role</h2>${j.about.map(p => `<p>${esc(p)}</p>`).join('')}` : ''}
+ ${ul("What you'll do", j.responsibilities)}
+ ${ul("What you'll need", j.requirements)}
+ ${ul('Good to have', j.nice)}
+ <div class="apply">
+  <h3>Interested?</h3>
+  <p>Email your CV to <span class="addr">${esc(S.email)}</span> quoting ref ${esc(j.ref)}. No forms. I'll reply personally, and I won't share your details with my client without asking you first.</p>
+  <div class="btns"><a class="btn solid" href="mailto:${esc(S.email)}?subject=${subject}">Apply by email</a></div>
+ </div>`;
+}
+document.querySelectorAll('[data-location]').forEach(e => e.textContent = S.location || '');
+document.querySelectorAll('[data-year]').forEach(e => e.textContent = '© ' + new Date().getFullYear());
+}
+</script>
+</body>
+</html>

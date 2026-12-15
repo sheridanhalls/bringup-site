@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy notice · Bring Up Recruitment</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a href="index.html" aria-label="Bring Up Recruitment, home"><img src="logo.svg" alt="Bring Up Recruitment"></a>
+<nav aria-label="Main">
+<a href="index.html#roles">Live roles</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main class="band">
+<article class="doc">
+<a class="back" href="index.html">← Home</a>
+<h1>Privacy notice</h1>
+<p class="lead">How Bring Up Recruitment collects, uses and protects personal information about candidates, clients and visitors to this website.</p>
+<p class="mono">Last updated December 2026</p>
+
+<h2>Who I am</h2>
+<p>Bring Up Recruitment is a trading name of Sheridan Halls, a sole trader based in <span data-location></span>. I am the controller of the personal information described here. You can contact me about anything in this notice at <span class="addr" data-email></span>.</p>
+
+<h2>Information I collect</h2>
+<ul>
+<li>Contact details such as your name, email address, phone number and location.</li>
+<li>Career information such as your CV, work history, skills, qualifications, salary and notice period, and the kind of role you're looking for.</li>
+<li>Notes from our conversations, interviews and feedback from companies you've been put forward to.</li>
+<li>Recordings and written transcripts of phone calls with me. Calls are recorded and transcribed so I can keep accurate notes and focus on the conversation rather than writing. Tell me at the start of a call if you'd rather it wasn't recorded.</li>
+<li>For clients, the business contact details of the people I work with and information about the roles they're hiring for.</li>
+</ul>
+
+<h2>Where it comes from</h2>
+<p>Mostly from you, when you send me your CV or speak to me. I also find engineers through professional networking sites such as LinkedIn, public profiles and code repositories, job boards and referrals. If I contact you after finding your profile, I'll tell you where I found your details.</p>
+
+<h2>How I use it, and why I'm allowed to</h2>
+<ul>
+<li>To find you suitable roles, contact you about them and support you through the hiring process. This is in my legitimate interests as a recruiter, and in yours as someone looking for work.</li>
+<li>To put you forward to an employer. I will always ask you first and only send your details for a specific role you've agreed to.</li>
+<li>To carry out my work for clients and to invoice them, which is necessary for our contract.</li>
+<li>To keep records I'm required to keep by law, for example for tax.</li>
+</ul>
+
+<h2>Who I share it with</h2>
+<ul>
+<li>Employers you've agreed to be put forward to.</li>
+<li>Service providers that help me run the business, such as email, file storage, my phone system, recruitment software and my accountant. They may only use your information to provide their service to me.</li>
+<li>Authorities, where the law requires it.</li>
+</ul>
+<p>I never sell your information.</p>
+
+<h2>International transfers</h2>
+<p>Some clients and service providers are based outside the UK, including in the United States. Where information goes abroad, I use providers and agreements that give it the protection UK data protection law requires.</p>
+
+<h2>How long I keep it</h2>
+<p>I keep candidate information for up to two years from our last contact, so I can tell you about relevant roles. After that I delete it unless you've asked me to keep it. Records needed for accounting are kept for six years.</p>
+
+<h2>Your rights</h2>
+<p>You can ask me for a copy of your information, ask me to correct it or delete it, object to me using it, or ask me to restrict how I use it. Just email me and I'll respond within one month. You can also ask me to stop contacting you at any time.</p>
+
+<h2>This website</h2>
+<p>This site doesn't use cookies or tracking. Its fonts load from Google Fonts, which means Google receives your device's IP address when you visit.</p>
+
+<h2>Complaints</h2>
+<p>If you're unhappy with how I've handled your information, please tell me first so I can put it right. You also have the right to complain to the Information Commissioner's Office at ico.org.uk.</p>
+</article>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<span>Bring Up Recruitment is a trading name of Sheridan Halls · <span data-location></span></span>
+<span><a href="privacy.html">Privacy notice</a> · <span data-year></span></span>
+</div>
+</footer>
+
+<script src="jobs.js"></script>
+<script>
+{
+const S = window.SITE || {};
+document.querySelectorAll('[data-email]').forEach(e => e.textContent = S.email || '');
+document.querySelectorAll('[data-location]').forEach(e => e.textContent = S.location || '');
+document.querySelectorAll('[data-year]').forEach(e => e.textContent = '© ' + new Date().getFullYear());
+}
+</script>
+</body>
+</html>
