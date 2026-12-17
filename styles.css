@@ -56,6 +56,11 @@ p{margin:0}
 .about .text{display:grid;gap:18px}
 .about .text p{color:var(--muted)}
 .about .text .hl{color:var(--ink);font-weight:700}
+.talk{display:inline-flex;align-items:center;gap:14px;margin-top:6px;color:var(--gold);text-decoration:none;width:fit-content}
+.talk svg{flex:none}
+.talk-k{display:block;font-size:14px;color:var(--muted)}
+.talk-t{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.talk:hover .talk-t{color:var(--gold)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:18px}
 .facts b{display:block;color:var(--ink);font-size:17px}
 .facts span{color:var(--muted);font-size:14.5px}
@@ -82,7 +87,7 @@ footer a{color:var(--muted)}
 .apply{background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:24px;display:grid;gap:12px}
 .back{font-size:15px;text-decoration:none}
 @media(max-width:900px){.grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
-@media(max-width:640px){.grid,.grid.four,.contact,.about,.facts{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.role{grid-template-columns:minmax(0,1fr)}.about img{max-width:none;width:100%;order:-1;justify-self:stretch}.top img{height:34px}.hphone{order:2}.top nav{order:3;width:100%}}
+@media(max-width:640px){.grid,.grid.four,.contact,.about,.facts{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.role{grid-template-columns:minmax(0,1fr)}.about img{max-width:none;width:100%;order:-1;justify-self:stretch}.top img{height:34px}.hphone{order:2}.top nav{order:3;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:20px;-webkit-overflow-scrolling:touch}.top nav::-webkit-scrollbar{display:none}.top nav a{white-space:nowrap;flex:none}}
 .disc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .disc li{border-left:3px solid var(--gold);padding:6px 0 6px 18px;font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.2;letter-spacing:-.01em}
 .gold{background:var(--gold);color:#0F2340}
